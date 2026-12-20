@@ -21,4 +21,12 @@ const bypass = `${marker}
 const out = src.replace(marker, bypass);
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/_worker.js", out);
+writeFileSync(
+  "dist/_routes.json",
+  JSON.stringify({
+    version: 1,
+    include: ["/*"],
+    exclude: ["/.well-known/acme-challenge/*", "/.well-known/pki-validation/*"],
+  })
+);
 console.log("built dist/_worker.js", out.length, "bytes");
